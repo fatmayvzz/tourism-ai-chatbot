@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akdeniz Seyahat Chatbotu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-map-marked-alt"></i> Akdeniz Seyahat Rehberi</h1>
+                <p>Adana'dan Osmaniye'ye Akdeniz rotanız için ilham alın</p>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Seyahat Asistanı</span>
+                </div>
+                <div class="chat-status">
+                    <span class="status-dot"></span>
+                    <span>Çevrimiçi</span>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Sohbet</span>
+                </button>
+                <button class="tab-btn" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>API Ayarları</span>
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="tab-content active" id="chatTab">
+                <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Merhaba! Ben Akdeniz seyahat asistanınızım. Adana, Antalya, Burdur, Hatay, Isparta, Mersin, Kahramanmaraş ve Osmaniye için gezilecek yerler, tarih, gastronomi ve rota önerileriyle yanınızdayım. Nasıl yardımcı olabilirim?</p>
+                    </div>
+                </div>
+                </div>
+
+                <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Sormak istediğiniz şehir veya konuyu yazın..." autocomplete="off">
+                    <button id="sendButton" class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="quick-actions" id="quickActions"></div>
+                <div class="city-suggestions" id="citySuggestions" aria-label="Şehir odaklı öneriler"></div>
+                </div>
+            </div>
+
+            <!-- API Settings Tab -->
+            <div class="tab-content" id="settingsTab">
+                <div class="settings-container">
+                    <div class="settings-header">
+                        <h2><i class="fas fa-cog"></i> API Yapılandırması</h2>
+                        <p>OpenAI API anahtarınızı yönetin ve bağlantı testleri yapın</p>
+                    </div>
+
+                    <div class="api-key-section">
+                        <div class="api-key-header">
+                            <span class="api-key-title">
+                                <i class="fas fa-key"></i> API Anahtar Yönetimi
+                            </span>
+                            <button id="toggleApiKeyVisibility" class="toggle-visibility-btn" title="Anahtarı göster/gizle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="api-key-input">
+                            <input type="password" id="apiKeyInput" placeholder="OpenAI API Anahtarınızı girin (opsiyonel)" autocomplete="off">
+                            <button id="saveApiKey" class="save-key-btn" title="API anahtarını kaydet">
+                                <i class="fas fa-save"></i>
+                            </button>
+                            <button id="clearApiKey" class="clear-key-btn" title="API anahtarını temizle">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="testApiConnection" class="test-api-btn" title="API bağlantısını test et">
+                                <i class="fas fa-plug"></i>
+                                <span>Test</span>
+                            </button>
+                        </div>
+                        <div class="api-key-info">
+                            <div class="info-item">
+                                <span class="info-label">Kaynak:</span>
+                                <span id="apiKeySource" class="info-value">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Durum:</span>
+                                <span id="apiKeyStatus" class="info-value">-</span>
+                            </div>
+                        </div>
+                        <div class="api-status">
+                            <span id="apiStatus" class="status-text">GPT AI aktif - Gelişmiş yanıtlar alabilirsiniz</span>
+                        </div>
+                        <div id="rateLimitWarning" class="rate-limit-warning" style="display: none;">
+                            <div class="warning-icon">⚠️</div>
+                            <div class="warning-content">
+                                <strong>API Rate Limit Uyarısı</strong>
+                                <p>OpenAI API limiti aşıldı. Chatbot otomatik olarak yerel veri moduna geçti. Tüm temel özellikler çalışmaya devam edecek.</p>
+                                <small>💡 İpucu: Mesajlar arası minimum 3 saniye bekleme süresi var.</small>
+                            </div>
+                            <button id="closeRateLimitWarning" class="close-warning-btn">×</button>
+                        </div>
+                        <div id="apiTestResults" class="api-test-results" style="display: none;">
+                            <div class="test-header">
+                                <i class="fas fa-flask"></i>
+                                <span>API Bağlantı Testi Sonuçları</span>
+                            </div>
+                            <div class="test-content">
+                                <div class="test-item">
+                                    <span class="test-label">Durum:</span>
+                                    <span id="testStatus" class="test-value">-</span>
+                                </div>
+                                <div class="test-item">
+                                    <span class="test-label">Yanıt Süresi:</span>
+                                    <span id="testResponseTime" class="test-value">-</span>
+                                </div>
+                                <div class="test-item">
+                                    <span class="test-label">HTTP Kodu:</span>
+                                    <span id="testHttpCode" class="test-value">-</span>
+                                </div>
+                                <div class="test-item">
+                                    <span class="test-label">Detay:</span>
+                                    <span id="testDetail" class="test-value">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-info">
+                        <h3><i class="fas fa-info-circle"></i> Bilgi</h3>
+                        <ul>
+                            <li><strong>Model:</strong> gpt-4o (Gelişmiş AI modeli)</li>
+                            <li><strong>Max Tokens:</strong> 400</li>
+                            <li><strong>Temperature:</strong> 0.7</li>
+                            <li><strong>Mesaj Aralığı:</strong> 3 saniye (rate limit koruması)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
